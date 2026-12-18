@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canvas Survival Game</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <canvas id="gameCanvas" aria-label="Survival game"></canvas>
+    <div id="liveScore">Score: 0</div>
+    <section id="titleScreen" aria-live="polite">
+      <h1>DODGE</h1>
+      <p>Survive the moving ovals. Right-click to move and press S to stop.</p>
+      <p id="startPrompt">Right-click anywhere to start</p>
+      <div
+        id="paletteLoader"
+        class="palette-loader"
+        role="img"
+        aria-label="Loading color palette"
+        hidden
+      >
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p id="startStatus" role="status"></p>
+    </section>
+    <section id="gameOver" aria-live="polite" hidden>
+      <h1>Game Over!</h1>
+      <p id="finalScore"></p>
+      <p id="survivalTime"></p>
+      <button id="restartButton" type="button">Restart Game</button>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  background: lightblue;
+  font-family: Arial, sans-serif;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#liveScore {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  pointer-events: none;
+}
+#gameOver {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(90%, 450px);
+}
+#gameOver[hidden] {
+  display: none;
+}
+#gameOver h1 {
+  font-size: 48px;
+}
+#finalScore {
+  font-size: 32px;
+  font-weight: bold;
+}
+#survivalTime {
+  font-size: 24px;
+  font-weight: bold;
+}
+#restartButton {
+  padding: 15px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  background: black;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#restartButton:hover {
+  background: #333;
+}
+#restartButton:focus-visible {
+  outline: 3px solid black;
+  outline-offset: 3px;
+}
+body.game-over {
+  background: yellow;
+}
+body.game-over canvas,
+body.game-over #liveScore {
+  display: none;
+}
+
+#titleScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  background: lightblue;
+  z-index: 50;
+  opacity: 1;
+  transition: opacity 700ms ease-in-out;
+}
+#titleScreen[hidden] {
+  display: none;
+}
+#titleScreen.entering {
+  opacity: 0;
+  pointer-events: none;
+}
+#titleScreen h1 {
+  font-size: clamp(56px, 12vw, 110px);
+  margin: 0 0 18px;
+  letter-spacing: 0.12em;
+}
+#titleScreen p {
+  font-size: 20px;
+  max-width: 520px;
+}
+#startPrompt {
+  font-weight: bold;
+}
+#startStatus {
+  min-height: 1.5em;
+  font-size: 16px !important;
+}
+body:not(.playing) #liveScore {
+  display: none;
+}
+
+/* Five pulsing swatches represent the five colors returned by Colormind. */
+.palette-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+}
+.palette-loader[hidden] {
+  display: none;
+}
+.palette-loader span {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #4a8fba;
+  animation: palettePulse 1s ease-in-out infinite;
+}
+.palette-loader span:nth-child(2) {
+  background: #ec727a;
+  animation-delay: 0.12s;
+}
+.palette-loader span:nth-child(3) {
+  background: #f1bc5b;
+  animation-delay: 0.24s;
+}
+.palette-loader span:nth-child(4) {
+  background: #64b79a;
+  animation-delay: 0.36s;
+}
+.palette-loader span:nth-child(5) {
+  background: #9076c3;
+  animation-delay: 0.48s;
+}
+@keyframes palettePulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-12px) scale(1.2);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palette-loader span {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #titleScreen {
+    transition-duration: 0.01ms;
+  }
+}
